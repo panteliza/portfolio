@@ -2,7 +2,7 @@ import React from "react";
 import { BsDownload, BsEye } from "react-icons/bs";
 
 const CV = () => {
-  const resumeFile = "/Eliza Pant Resume.pdf";
+  const resumeFile = "/elizapantresume.pdf";
 
   return (
     <section className="min-h-screen bg-[#070B14] px-4 py-8 text-white sm:px-6 md:py-12">
