@@ -28,7 +28,7 @@ const CV = () => {
 
             <a
               href={resumeFile}
-              download="Eliza Pant Resume.pdf"
+              download="elizapantresume.pdf"
               className="flex items-center justify-center gap-3 rounded-2xl border border-white/10 bg-white/[0.05] px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/[0.08] sm:px-6"
             >
               <BsDownload />
