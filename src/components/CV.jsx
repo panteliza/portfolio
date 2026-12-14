@@ -11,7 +11,7 @@ const CV = () => {
           <div>
             <h1 className="text-3xl font-bold sm:text-4xl">Eliza Pant Resume</h1>
             <p className="mt-2 text-sm text-white/60 sm:text-base">
-              Frontend Developer • React.js • Next.js
+            Senior Frontend Developer • React.js • Next.js • TypeScript
             </p>
           </div>
 

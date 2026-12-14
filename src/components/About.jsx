@@ -1,329 +1,475 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
-import elu from "../assets/IMG_6234.jpg";
+
+import React from "react";
 
 import {
-  Sparkles,
-  Globe,
-  Shield,
+  Layers3,
   Code2,
-  Wand2,
+  Gauge,
+  Workflow,
+  Accessibility,
+  GitBranch,
+  Globe2,
+  ArrowUpRight,
 } from "lucide-react";
 
-const About = () => {
-  const roles = useMemo(
-    () => [
-      "Computer Science & Information Technology Graduate",
-      "Frontend Web Developer • React.js • Next.js",
-      "Building Real-World Projects Across Nepal",
-    ],
-    []
+const expertise = [
+  {
+    icon: Layers3,
+    title: "Frontend Architecture",
+    description:
+      "Designing scalable application architectures, modular component systems, and reusable frontend solutions with a focus on maintainability and long-term growth.",
+  },
+  {
+    icon: Code2,
+    title: "Application Development",
+    description:
+      "Building modern, production-ready web applications using React, Next.js, TypeScript, and contemporary frontend engineering practices.",
+  },
+  {
+    icon: Gauge,
+    title: "Performance Engineering",
+    description:
+      "Optimizing application performance through efficient rendering, code splitting, lazy loading, and strategic resource management.",
+  },
+  {
+    icon: Workflow,
+    title: "State Management & API Integration",
+    description:
+      "Developing reliable data-driven interfaces through structured state management, asynchronous workflows, and seamless API integration.",
+  },
+  {
+    icon: Accessibility,
+    title: "Design Systems & Accessibility",
+    description:
+      "Creating consistent, accessible, and responsive user interfaces through reusable components and thoughtful interaction design.",
+  },
+  {
+    icon: GitBranch,
+    title: "Engineering Excellence",
+    description:
+      "Applying clean code principles, version control, code reviews, and structured development practices to deliver reliable software.",
+  },
+];
+
+const profile = [
+  {
+    label: "Specialization",
+    value: "Frontend Engineering & Architecture",
+  },
+  {
+    label: "Core Technologies",
+    value: "React.js, Next.js & TypeScript",
+  },
+  {
+    label: "Founder",
+    value: (
+      <a
+        href="https://www.houseofvalerine.com.np/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="
+          group inline-flex items-center gap-2
+          font-medium text-indigo-300
+          transition-colors duration-300
+          hover:text-white hover:underline
+          underline-offset-4
+          focus-visible:outline
+          focus-visible:outline-2
+          focus-visible:outline-offset-4
+          focus-visible:outline-indigo-300
+        "
+      >
+        House of Valerine
+
+        <ArrowUpRight
+          size={15}
+          strokeWidth={1.8}
+          aria-hidden="true"
+          className="
+            shrink-0 transition-transform duration-300
+            group-hover:-translate-y-0.5
+            group-hover:translate-x-0.5
+            motion-reduce:transform-none
+          "
+        />
+      </a>
+    ),
+  },
+  {
+    label: "Engineering Focus",
+    value: "Scalability, Performance & Maintainability",
+  },
+  {
+    label: "Educational Background",
+    value: "Computer Science & Information Technology",
+  },
+];
+
+const ExpertiseCard = ({ icon: Icon, title, description }) => {
+  return (
+    <article
+      className="
+        group relative flex h-full flex-col
+        overflow-hidden rounded-2xl
+        border border-white/[0.08]
+        bg-white/[0.025]
+        p-6 sm:p-7
+        transition-all duration-300
+        hover:border-indigo-400/30
+        hover:bg-white/[0.045]
+        motion-reduce:transition-none
+      "
+    >
+      <div className="mb-7 flex items-center justify-between">
+        <div
+          className="
+            flex h-12 w-12 items-center justify-center
+            rounded-xl
+            border border-indigo-400/15
+            bg-indigo-400/[0.07]
+            text-indigo-300
+            transition-colors duration-300
+            group-hover:bg-indigo-400/[0.12]
+          "
+        >
+          <Icon
+            size={23}
+            strokeWidth={1.6}
+            aria-hidden="true"
+          />
+        </div>
+
+        <ArrowUpRight
+          size={18}
+          strokeWidth={1.5}
+          aria-hidden="true"
+          className="
+            text-slate-600
+            transition-colors duration-300
+            group-hover:text-indigo-300
+          "
+        />
+      </div>
+
+      <h4
+        className="
+          mb-3 text-lg font-semibold
+          leading-snug tracking-tight
+          text-slate-100
+        "
+      >
+        {title}
+      </h4>
+
+      <p className="text-sm leading-7 text-slate-400">
+        {description}
+      </p>
+    </article>
   );
+};
 
-  const [i, setI] = useState(0);
-
-  useEffect(() => {
-    const t = setInterval(() => {
-      setI((p) => (p + 1) % roles.length);
-    }, 2800);
-
-    return () => clearInterval(t);
-  }, [roles.length]);
-
-  const ref = useRef(null);
-
-  const [seen, setSeen] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-
-    if (!el) return;
-
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setSeen(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.2 }
-    );
-
-    io.observe(el);
-
-    return () => io.disconnect();
-  }, []);
-
+const About = () => {
   return (
     <section
       id="about"
-      className="relative overflow-hidden py-16 sm:py-20"
-      aria-label="About section"
+      aria-labelledby="about-heading"
+      className="
+        relative isolate overflow-hidden
+        bg-[#090B10]
+        py-16 text-white
+        sm:py-20 lg:py-24
+      "
     >
-      {/* Background */}
-      <div className="pointer-events-none absolute inset-0">
-
-        <div className="absolute inset-0 bg-[#070A12]" />
-
-        <div className="absolute -top-44 -left-44 h-[520px] w-[520px] rounded-full bg-gradient-to-br from-violet-500/35 via-fuchsia-500/25 to-cyan-500/25 blur-3xl animate-[float_10s_ease-in-out_infinite]" />
-
-        <div className="absolute -bottom-48 -right-48 h-[560px] w-[560px] rounded-full bg-gradient-to-br from-emerald-500/20 via-sky-500/20 to-indigo-500/25 blur-3xl animate-[float_12s_ease-in-out_infinite]" />
-
-        <div className="absolute inset-0 opacity-[0.08] [background-image:radial-gradient(#ffffff_1px,transparent_1px)] [background-size:26px_26px]" />
-
-        <div className="absolute inset-0 opacity-[0.05] [background-image:linear-gradient(to_right,#ffffff1a_1px,transparent_1px),linear-gradient(to_bottom,#ffffff1a_1px,transparent_1px)] [background-size:56px_56px]" />
-
-      </div>
-
-      <div className="relative mx-auto max-w-6xl px-6 sm:px-10">
-
-        {/* Badge */}
-        <div className="mb-8 flex items-center gap-3">
-
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 text-xs font-medium text-white/80 backdrop-blur">
-
-            <Sparkles size={16} className="text-white/80" />
-
-            Nepal • Frontend Developer • Portfolio
-
-          </div>
-
-        </div>
+      {/* Subtle Background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+      >
+        <div
+          className="
+            absolute -right-48 -top-48
+            h-[550px] w-[550px]
+            rounded-full bg-indigo-600/[0.07]
+            blur-[150px]
+          "
+        />
 
         <div
-          ref={ref}
-          className={`grid items-center gap-10 md:grid-cols-2 ${
-            seen
-              ? "opacity-100 translate-y-0"
-              : "opacity-0 translate-y-6"
-          } transition-all duration-700 ease-out`}
+          className="
+            absolute -bottom-48 -left-48
+            h-[500px] w-[500px]
+            rounded-full bg-violet-600/[0.04]
+            blur-[150px]
+          "
+        />
+
+        <div
+          className="
+            absolute inset-0 opacity-[0.018]
+            [background-image:linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)]
+            [background-size:64px_64px]
+          "
+        />
+      </div>
+
+      <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-14">
+
+        {/* Professional Introduction */}
+        <div
+          className="
+            grid items-start gap-10
+            xl:grid-cols-[1.2fr_0.8fr]
+            xl:gap-14
+          "
         >
-
-          {/* LEFT */}
-          <div className="space-y-6">
-
-            <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl leading-tight">
-
-              Creating modern digital experiences with{" "}
-
-              <span className="bg-gradient-to-r from-fuchsia-300 via-violet-200 to-cyan-200 bg-clip-text text-transparent">
-
-                creativity & purpose
-
-              </span>
-
-              .
-
-            </h1>
-
-            {/* Animated Roles */}
-            <div className="text-base sm:text-lg text-white/85">
-
-              <span className="text-white/50">
-                I’m{" "}
-              </span>
-
-              <span
-                key={i}
-                className="inline-block bg-gradient-to-r from-emerald-300 via-cyan-200 to-fuchsia-200 bg-clip-text text-transparent font-semibold"
-                style={{ animation: "pop .55s ease both" }}
-              >
-                {roles[i]}
-              </span>
-
-            </div>
-
-            {/* About Text */}
-            <p className="max-w-xl text-sm leading-7 text-white/70 sm:text-base">
-
-              I am a passionate frontend web developer and Computer Science &
-              Information Technology graduate focused on building modern,
-              responsive, and real-world digital experiences.
-
-              <br />
-              <br />
-
-              I have worked on projects for some of Nepal’s leading businesses
-              and organizations including manufacturers, construction
-              companies, hotels, educational institutes, clinics, and healthcare
-              platforms.
-
-              <br />
-              <br />
-
-              I enjoy creating clean user interfaces, smooth user experiences,
-              and professional web solutions that combine creativity with
-              functionality.
-
-              <br />
-              <br />
-
-              Positive, fun-loving, hardworking, and highly motivated, I
-              continuously push myself to learn, improve, and deliver impactful
-              digital products.
-
+          <div>
+            <p
+              className="
+                mb-5 text-sm font-medium
+                tracking-wide text-indigo-300
+              "
+            >
+              Eliza Pant — Senior Frontend Web Developer
             </p>
 
-            {/* Skills */}
-            <div className="flex flex-wrap gap-2">
+            <h2
+              id="about-heading"
+              className="
+                max-w-3xl
+                text-4xl font-semibold
+                leading-[1.15]
+                tracking-[-0.045em]
+                text-slate-100
+                sm:text-5xl lg:text-[54px]
+              "
+            >
+              Engineering scalable,
 
-              {[
-                {
-                  icon: <Code2 size={16} />,
-                  label: "Frontend Development",
-                },
+              <span
+                className="
+                  mt-1 block
+                  bg-gradient-to-r
+                  from-indigo-300 via-violet-200
+                  to-slate-300
+                  bg-clip-text text-transparent
+                "
+              >
+                high-performance web applications.
+              </span>
+            </h2>
 
-                {
-                  icon: <Wand2 size={16} />,
-                  label: "Modern UI/UX",
-                },
+            <div
+              className="
+                mt-8 max-w-2xl space-y-5
+                text-[15px] leading-8
+                text-slate-400
+                sm:text-base
+              "
+            >
+              <p>
+                I am a Senior Frontend Web Developer specializing
+                in modern frontend engineering, scalable application
+                architecture, and the development of high-performance,
+                user-centered digital products.
+              </p>
 
-                {
-                  icon: <Shield size={16} />,
-                  label: "Responsive Design",
-                },
+              <p>
+                My expertise lies in React, Next.js, TypeScript,
+                and component-driven development, with a strong
+                emphasis on code quality, application performance,
+                accessibility, and maintainability.
+              </p>
 
-                {
-                  icon: <Globe size={16} />,
-                  label: "Real-World Projects",
-                },
-              ].map((x) => (
-                <span
-                  key={x.label}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3 py-2 text-xs font-medium text-white/80 backdrop-blur transition hover:bg-white/[0.10]"
-                >
+              <p>
+                I approach development with an engineering-first
+                mindset, translating complex business requirements
+                into reliable, intuitive, and extensible frontend
+                solutions that align with both technical and
+                business objectives.
+              </p>
 
-                  <span className="text-white/70">
-                    {x.icon}
-                  </span>
-
-                  {x.label}
-
-                </span>
-              ))}
-
+              <p>
+                My professional approach prioritizes architectural
+                consistency, thoughtful technical decisions,
+                collaborative development, and the continuous
+                improvement of digital products throughout their
+                lifecycle.
+              </p>
             </div>
-
-            {/* Stats */}
-            <div className="mt-6 grid grid-cols-3 gap-3">
-
-              {[
-                {
-                  k: "Projects",
-                  v: "Real-world",
-                },
-
-                {
-                  k: "Focus",
-                  v: "Frontend UI",
-                },
-
-                {
-                  k: "Mindset",
-                  v: "Creative",
-                },
-              ].map((s) => (
-                <div
-                  key={s.k}
-                  className="rounded-2xl border border-white/10 bg-white/[0.06] p-4 backdrop-blur"
-                >
-
-                  <div className="text-xs text-white/50">
-                    {s.k}
-                  </div>
-
-                  <div className="mt-1 text-sm font-semibold text-white/90">
-                    {s.v}
-                  </div>
-
-                </div>
-              ))}
-
-            </div>
-
           </div>
 
-          {/* RIGHT IMAGE */}
-          <div className="relative">
+          {/* Professional Profile Sidebar */}
+          <aside
+            aria-label="Professional profile"
+            className="
+              relative overflow-hidden
+              rounded-2xl
+              border border-white/[0.08]
+              bg-white/[0.025]
+              p-6 sm:p-8
+            "
+          >
+            <div
+              className="
+                mb-8 flex items-center justify-between
+                border-b border-white/[0.08]
+                pb-6
+              "
+            >
+              <div>
+                <h3
+                  className="
+                    text-lg font-semibold
+                    tracking-tight text-slate-100
+                  "
+                >
+                  Professional Profile
+                </h3>
 
-            <div className="absolute -inset-4 rounded-[28px] bg-gradient-to-r from-fuchsia-500/20 via-indigo-500/20 to-cyan-500/20 blur-2xl animate-[pulseSoft_3s_ease-in-out_infinite]" />
+                <p className="mt-1 text-xs text-slate-500">
+                  Frontend Engineering
+                </p>
+              </div>
 
-            <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.06] p-4 backdrop-blur">
-
-              <div className="relative overflow-hidden rounded-2xl">
-
-                <img
-                  src={elu}
-                  alt="Eliza"
-                  className="h-[360px] w-full object-cover transition duration-700 hover:scale-[1.05]"
+              <div
+                className="
+                  flex h-11 w-11 items-center justify-center
+                  rounded-xl
+                  border border-indigo-400/15
+                  bg-indigo-400/[0.07]
+                "
+              >
+                <Code2
+                  size={22}
+                  strokeWidth={1.6}
+                  className="text-indigo-300"
+                  aria-hidden="true"
                 />
-
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070A12]/70 via-transparent to-transparent" />
-
               </div>
-
-              <div className="mt-4 flex items-center justify-between">
-
-                <div>
-
-                  <div className="text-sm font-semibold text-white">
-                    Eliza Pant
-                  </div>
-
-                  <div className="text-xs text-white/55">
-                    Frontend Web Developer • Nepal
-                  </div>
-
-                </div>
-
-                <div className="rounded-full border border-white/10 bg-white/[0.06] px-3 py-2 text-xs text-white/80">
-                  “Build with creativity.”
-                </div>
-
-              </div>
-
             </div>
 
-          </div>
+            <dl className="divide-y divide-white/[0.07]">
+              {profile.map(({ label, value }) => (
+                <div
+                  key={label}
+                  className="py-5 first:pt-0"
+                >
+                  <dt
+                    className="
+                      mb-2 text-[11px] font-medium
+                      uppercase tracking-[0.15em]
+                      text-slate-500
+                    "
+                  >
+                    {label}
+                  </dt>
 
+                  <dd
+                    className="
+                      text-sm font-medium
+                      leading-7 text-slate-200
+                    "
+                  >
+                    {value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            {/* Location */}
+            <div
+              className="
+                flex items-center gap-4
+                border-t border-white/[0.08]
+                pt-6
+              "
+            >
+              <div
+                className="
+                  flex h-11 w-11 shrink-0
+                  items-center justify-center
+                  rounded-xl
+                  border border-white/[0.08]
+                  bg-white/[0.035]
+                "
+              >
+                <Globe2
+                  size={20}
+                  strokeWidth={1.6}
+                  className="text-indigo-300"
+                  aria-hidden="true"
+                />
+              </div>
+
+              <div>
+                <p className="text-sm font-medium text-slate-100">
+                  Based in Nepal
+                </p>
+
+                <p className="mt-1 text-xs leading-5 text-slate-400">
+                  Open to international and remote opportunities
+                </p>
+              </div>
+            </div>
+          </aside>
         </div>
 
-        {/* Animation */}
-        <style>{`
-          @keyframes pop {
-            from {
-              opacity: 0;
-              transform: translateY(8px) scale(.98);
-              filter: blur(6px);
-            }
+        {/* Engineering Expertise */}
+        <div
+          className="
+            mt-16 border-t border-white/[0.08]
+            pt-14 sm:mt-20 sm:pt-16
+          "
+        >
+          <div className="mb-9 max-w-2xl">
+            <p
+              className="
+                mb-3 text-xs font-medium
+                uppercase tracking-[0.2em]
+                text-indigo-300
+              "
+            >
+              Technical Specialization
+            </p>
 
-            to {
-              opacity: 1;
-              transform: translateY(0) scale(1);
-              filter: blur(0);
-            }
-          }
+            <h3
+              className="
+                text-3xl font-semibold
+                tracking-[-0.035em]
+                text-slate-100 sm:text-4xl
+              "
+            >
+              Engineering Expertise
+            </h3>
 
-          @keyframes float {
-            0%, 100% {
-              transform: translateY(0px);
-            }
+            <p
+              className="
+                mt-4 text-sm leading-7
+                text-slate-400 sm:text-base
+              "
+            >
+              Focused on building scalable frontend systems,
+              delivering reliable applications, and maintaining
+              high engineering standards across the development
+              lifecycle.
+            </p>
+          </div>
 
-            50% {
-              transform: translateY(18px);
-            }
-          }
-
-          @keyframes pulseSoft {
-            0%, 100% {
-              opacity: .6;
-            }
-
-            50% {
-              opacity: 1;
-            }
-          }
-        `}</style>
-
+          <div
+            className="
+              grid gap-4
+              sm:grid-cols-2
+              2xl:grid-cols-3
+            "
+          >
+            {expertise.map((item) => (
+              <ExpertiseCard
+                key={item.title}
+                {...item}
+              />
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

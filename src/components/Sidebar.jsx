@@ -13,7 +13,7 @@ import {
 
 import { CgFileDocument } from "react-icons/cg";
 
-import pp from "../assets/IMG_7147.jpg";
+import pp from "../assets/elizapant.jpeg";
 
 const Sidebar = () => {
   const [show, setShow] = useState(false);
@@ -70,7 +70,7 @@ const Sidebar = () => {
             </h2>
 
             <p className="text-sm text-cyan-200/70">
-              Frontend Developer
+             Senior Frontend Developer
             </p>
           </div>
         </div>
@@ -120,17 +120,7 @@ const Sidebar = () => {
         </div>
 
         {/* Bottom Card */}
-        <div className="mt-auto rounded-3xl border border-white/10 bg-gradient-to-br from-cyan-500/10 via-fuchsia-500/10 to-violet-500/10 p-5">
-
-          <p className="text-sm font-semibold text-white">
-            Available for work
-          </p>
-
-          <p className="mt-2 text-xs leading-5 text-white/60">
-            Building premium frontend experiences with React & Next.js.
-          </p>
-
-        </div>
+        
       </aside>
 
       {/* Mobile Navbar */}
@@ -150,7 +140,7 @@ const Sidebar = () => {
               </div>
 
               <div className="text-xs text-cyan-200/60">
-                Frontend Developer
+               Senior Frontend Developer
               </div>
             </div>
           </div>
@@ -181,7 +171,7 @@ const Sidebar = () => {
                 </div>
 
                 <div className="text-xs text-cyan-200/60">
-                  Frontend Developer
+                  Senior Frontend Developer 
                 </div>
               </div>
             </div>
