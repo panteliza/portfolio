@@ -13,7 +13,7 @@ import {
 
 import { CgFileDocument } from "react-icons/cg";
 
-import pp from "../assets/elizapant.jpeg";
+import pp from "../assets/elizapant.png";
 
 const Sidebar = () => {
   const [show, setShow] = useState(false);
