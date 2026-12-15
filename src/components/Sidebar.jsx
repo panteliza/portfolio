@@ -1,8 +1,8 @@
+
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 
 import { AiOutlineHome, AiOutlineClose } from "react-icons/ai";
-
 
 import {
   BsLinkedin,
@@ -13,7 +13,11 @@ import {
 
 import { CgFileDocument } from "react-icons/cg";
 
-import pp from "../assets/elizapant.png";
+// Public profile image for Google Images SEO
+const profileImage = `${process.env.PUBLIC_URL}/elizapant.png`;
+
+const profileAlt =
+  "Eliza Pant - Senior Frontend Web Developer and Founder of House of Valerine";
 
 const Sidebar = () => {
   const [show, setShow] = useState(false);
@@ -24,31 +28,26 @@ const Sidebar = () => {
       icon: <AiOutlineHome />,
       path: "/",
     },
-
-   
-
     {
       name: "CV",
       icon: <CgFileDocument />,
       link: "/cv",
     },
-
     {
       name: "LinkedIn",
       icon: <BsLinkedin />,
       link: "https://www.linkedin.com/in/eliza-pant-98969b23a/",
     },
-
     {
       name: "Github",
       icon: <BsGithub />,
       link: "https://github.com/panteliza",
     },
     {
-        name: "Instagram",
+      name: "Instagram",
       icon: <BsInstagram />,
       link: "https://www.instagram.com/elizapant/",
-    }
+    },
   ];
 
   return (
@@ -58,10 +57,13 @@ const Sidebar = () => {
 
         {/* Profile */}
         <div className="flex items-center gap-4 rounded-3xl border border-white/10 bg-white/[0.05] p-4 shadow-lg">
+
           <img
-            src={pp}
+            src={profileImage}
+            alt={profileAlt}
+            width={75}
+            height={75}
             className="h-[75px] w-[75px] rounded-full border-2 border-cyan-300/30 object-cover"
-            alt="Profile"
           />
 
           <div>
@@ -70,7 +72,7 @@ const Sidebar = () => {
             </h2>
 
             <p className="text-sm text-cyan-200/70">
-             Senior Frontend Developer
+              Senior Frontend Developer
             </p>
           </div>
         </div>
@@ -78,10 +80,8 @@ const Sidebar = () => {
         {/* Navigation */}
         <div className="mt-14 flex flex-col gap-3">
 
-          {navItems.map((item, index) => (
-
+          {navItems.map((item, index) =>
             item.path ? (
-
               <Link key={index} to={item.path}>
                 <div className="group flex items-center gap-4 rounded-2xl px-4 py-4 text-[16px] text-slate-300 transition-all duration-300 hover:bg-white/[0.06] hover:text-white hover:translate-x-1">
 
@@ -93,9 +93,7 @@ const Sidebar = () => {
 
                 </div>
               </Link>
-
             ) : (
-
               <a
                 key={index}
                 href={item.link}
@@ -112,15 +110,10 @@ const Sidebar = () => {
 
                 </div>
               </a>
-
             )
-
-          ))}
+          )}
 
         </div>
-
-        {/* Bottom Card */}
-        
       </aside>
 
       {/* Mobile Navbar */}
@@ -128,10 +121,13 @@ const Sidebar = () => {
         <div className="md:hidden flex h-[65px] w-full items-center justify-between border-b border-white/10 bg-[#070B14] px-5 text-white">
 
           <div className="flex items-center gap-3">
+
             <img
-              src={pp}
+              src={profileImage}
+              alt={profileAlt}
+              width={42}
+              height={42}
               className="h-[42px] w-[42px] rounded-full border border-cyan-300/40 object-cover"
-              alt="Profile"
             />
 
             <div>
@@ -140,15 +136,17 @@ const Sidebar = () => {
               </div>
 
               <div className="text-xs text-cyan-200/60">
-               Senior Frontend Developer
+                Senior Frontend Developer
               </div>
             </div>
+
           </div>
 
           <BsGrid
             onClick={() => setShow(true)}
             className="cursor-pointer text-2xl text-cyan-200"
           />
+
         </div>
       )}
 
@@ -159,10 +157,13 @@ const Sidebar = () => {
           <div className="flex items-center justify-between">
 
             <div className="flex items-center gap-3">
+
               <img
-                src={pp}
+                src={profileImage}
+                alt={profileAlt}
+                width={42}
+                height={42}
                 className="h-[42px] w-[42px] rounded-full border border-cyan-300/40 object-cover"
-                alt="Profile"
               />
 
               <div>
@@ -171,23 +172,23 @@ const Sidebar = () => {
                 </div>
 
                 <div className="text-xs text-cyan-200/60">
-                  Senior Frontend Developer 
+                  Senior Frontend Developer
                 </div>
               </div>
+
             </div>
 
             <AiOutlineClose
               onClick={() => setShow(false)}
               className="cursor-pointer text-2xl text-white/70"
             />
+
           </div>
 
           <div className="mt-6 grid grid-cols-2 gap-3">
 
-            {navItems.map((item, index) => (
-
+            {navItems.map((item, index) =>
               item.path ? (
-
                 <Link
                   key={index}
                   to={item.path}
@@ -200,11 +201,10 @@ const Sidebar = () => {
                     </span>
 
                     {item.name}
+
                   </div>
                 </Link>
-
               ) : (
-
                 <a
                   key={index}
                   href={item.link}
@@ -218,12 +218,11 @@ const Sidebar = () => {
                     </span>
 
                     {item.name}
+
                   </div>
                 </a>
-
               )
-
-            ))}
+            )}
 
           </div>
         </div>
