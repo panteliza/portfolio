@@ -229,7 +229,7 @@ const About = () => {
                 tracking-wide text-indigo-300
               "
             >
-              Eliza Pant — Senior Frontend Web Developer
+              Eliza Pant — Senior Frontend Developer
             </p>
 
             <h2
